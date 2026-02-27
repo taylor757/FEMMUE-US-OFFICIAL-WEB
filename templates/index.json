@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "hero": {
+      "type": "femmue-hero",
+      "settings": {
+        "eyebrow": "INDULGE IN",
+        "heading": "Flower Therapy",
+        "subheading": "Discover decadent anti-stress formulas to calm the skin and the senses",
+        "button_text": "DISCOVER NOW",
+        "button_link": "/collections/all",
+        "button_style": "primary",
+        "height": 85,
+        "overlay_opacity": 15
+      }
+    }
+  },
+  "order": [
+    "hero"
+  ]
+}

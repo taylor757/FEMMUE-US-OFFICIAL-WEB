@@ -1,0 +1,69 @@
+[
+  {
+    "name": "FEMMUE Theme Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#3E3632"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#FBF8F5"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary (Blush)",
+        "default": "#EDCAC0"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent (Rose)",
+        "default": "#C4917E"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Gold",
+        "default": "#C9A96E"
+      },
+      {
+        "type": "color",
+        "id": "color_sage",
+        "label": "Sage (Clean Badge)",
+        "default": "#9AAF8C"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "assistant_n4",
+        "label": "Body font (fallback)",
+        "info": "Primary body font is Century Gothic loaded via CSS"
+      }
+    ]
+  }
+]

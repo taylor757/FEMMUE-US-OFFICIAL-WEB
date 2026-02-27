@@ -1,0 +1,101 @@
+{%- comment -%} FEMMUE Footer Section {%- endcomment -%}
+
+<hr class="fm-divider-gold">
+
+<footer class="fm-footer" role="contentinfo">
+  <div class="fm-footer__inner" style="max-width: 1400px; margin: 0 auto;">
+    <div class="fm-footer__grid" style="display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 48px;">
+
+      <!-- Brand Column -->
+      <div class="fm-footer__brand">
+        <p class="fm-footer__logo">FEMMUE</p>
+        <p style="font-size: 0.8125rem; line-height: 1.7; margin-bottom: 24px; color: rgba(255,255,255,0.6);">
+          {{ section.settings.footer_text | default: 'Indulge in Flower Therapy. Clean, luxurious skincare powered by the healing essence of flowers.' }}
+        </p>
+        <div class="fm-footer__social" style="display: flex; gap: 16px;">
+          {%- if section.settings.social_instagram != blank -%}
+            <a href="{{ section.settings.social_instagram }}" aria-label="Instagram">IG</a>
+          {%- endif -%}
+          {%- if section.settings.social_tiktok != blank -%}
+            <a href="{{ section.settings.social_tiktok }}" aria-label="TikTok">TT</a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Menu Columns -->
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'menu' -%}
+          <div class="fm-footer__menu" {{ block.shopify_attributes }}>
+            <p style="font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase; color: white; font-weight: 500; margin-bottom: 16px;">
+              {{ block.settings.heading }}
+            </p>
+            <ul style="list-style: none;">
+              {%- for link in block.settings.menu.links -%}
+                <li style="margin-bottom: 10px;">
+                  <a href="{{ link.url }}">{{ link.title }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Bottom Bar -->
+    <div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <p style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+      </p>
+      <div style="display: flex; gap: 20px;">
+        <a href="{{ policies.privacy_policy.url }}" style="font-size: 0.75rem;">Privacy</a>
+        <a href="{{ policies.terms_of_service.url }}" style="font-size: 0.75rem;">Terms</a>
+        <a href="{{ policies.refund_policy.url }}" style="font-size: 0.75rem;">Returns</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "FEMMUE Footer",
+  "class": "fm-footer-section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "footer_text",
+      "label": "Brand description",
+      "default": "Indulge in Flower Therapy. Clean, luxurious skincare powered by the healing essence of flowers."
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok",
+      "label": "TikTok URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Footer menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

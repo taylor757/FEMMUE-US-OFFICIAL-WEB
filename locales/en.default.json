@@ -1,0 +1,17 @@
+{
+  "accessibility": {
+    "skip_to_text": "Skip to content"
+  },
+  "sections": {
+    "announcement_bar": {
+      "title": "Announcement"
+    },
+    "header": {
+      "search": "Search",
+      "cart": "Cart"
+    }
+  },
+  "general": {
+    "currency_symbol": "$"
+  }
+}

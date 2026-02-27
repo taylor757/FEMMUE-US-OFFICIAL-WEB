@@ -1,0 +1,96 @@
+{%- comment -%} FEMMUE Header Section {%- endcomment -%}
+
+<!-- Announcement Bar -->
+{%- if section.settings.announcement_text != blank -%}
+  <div class="fm-announcement" role="region" aria-label="{{ 'sections.announcement_bar.title' | t }}">
+    {{ section.settings.announcement_text }}
+    {%- if section.settings.announcement_link != blank -%}
+      <a href="{{ section.settings.announcement_link }}">{{ section.settings.announcement_link_text | default: 'Shop All' }}</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+<!-- Header -->
+<header class="fm-header" role="banner">
+  <nav class="fm-header__nav-left">
+    <ul class="fm-header__nav">
+      {%- for link in section.settings.menu.links -%}
+        <li>
+          <a href="{{ link.url }}" class="fm-nav-item{% if link.active %} fm-nav-item--active{% endif %}">
+            {{ link.title }}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+
+  <a href="{{ routes.root_url }}" class="fm-header__logo">
+    {%- if section.settings.logo != blank -%}
+      <img
+        src="{{ section.settings.logo | image_url: width: 200 }}"
+        alt="{{ shop.name }}"
+        width="200"
+        height="auto"
+        loading="eager"
+      >
+    {%- else -%}
+      FEMMUE
+    {%- endif -%}
+  </a>
+
+  <div class="fm-header__actions">
+    <a href="{{ routes.search_url }}" class="fm-header__icon" aria-label="Search">
+      {%- render 'icon-search' -%}
+    </a>
+    <a href="{{ routes.account_url }}" class="fm-header__icon" aria-label="Account">
+      {%- render 'icon-account' -%}
+    </a>
+    <a href="{{ routes.cart_url }}" class="fm-header__icon fm-header__cart" aria-label="Cart ({{ cart.item_count }})">
+      {%- render 'icon-cart' -%}
+      {%- if cart.item_count > 0 -%}
+        <span class="fm-header__cart-count">{{ cart.item_count }}</span>
+      {%- endif -%}
+    </a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "FEMMUE Header",
+  "class": "fm-header-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Navigation menu"
+    },
+    {
+      "type": "header",
+      "content": "Announcement Bar"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "SELECT TWO FREE SAMPLES AT CHECKOUT"
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "announcement_link_text",
+      "label": "Link text",
+      "default": "SHOP ALL"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,506 @@
+/* ============================================
+   FEMMUE Design System
+   Palette: B. Warm Atelier (Upgraded)
+   Typography: Juana Light + Century Gothic
+   Direction: Luxurious × Modern × Artistic/Dreamy
+   ============================================ */
+
+/* --- CSS Variables --- */
+:root {
+  /* Core Colors */
+  --fm-text: #3E3632;
+  --fm-dark: #4A3F3B;
+  --fm-black: #2A2522;
+  --fm-rose: #C4917E;
+  --fm-blush: #EDCAC0;
+  --fm-bg: #FBF8F5;
+  --fm-card: #FFF9F5;
+  --fm-sub: #B09B87;
+  --fm-gold: #C9A96E;
+  --fm-sage: #9AAF8C;
+
+  /* Extended Palette — Pinky Upgrade */
+  --fm-blush-light: #F8E4DE;
+  --fm-blush-deep: #D4A59A;
+  --fm-rose-soft: #E8C4BC;
+  --fm-cream: #FFFDF9;
+  --fm-warm-white: #FDF9F6;
+
+  /* Gradients */
+  --fm-gradient-hero: linear-gradient(135deg, #EDCAC020 0%, #FBF8F5 40%, #FFF9F5 70%, #EDCAC018 100%);
+  --fm-gradient-gold: linear-gradient(90deg, transparent, #C9A96E, transparent);
+  --fm-gradient-blush: linear-gradient(180deg, #FBF8F5, #F8E4DE40);
+  --fm-gradient-dreamy: linear-gradient(135deg, #EDCAC030, #FBF8F5, #C9A96E10);
+
+  /* Typography */
+  --fm-display: 'Juana', Georgia, 'Times New Roman', serif;
+  --fm-body: 'Century Gothic', 'Futura', 'Avenir', sans-serif;
+
+  /* Spacing */
+  --fm-space-xs: 4px;
+  --fm-space-sm: 8px;
+  --fm-space-md: 16px;
+  --fm-space-lg: 32px;
+  --fm-space-xl: 64px;
+  --fm-space-2xl: 96px;
+  --fm-space-section: 120px;
+
+  /* Border Radius */
+  --fm-radius-sm: 8px;
+  --fm-radius-md: 16px;
+  --fm-radius-lg: 24px;
+  --fm-radius-pill: 100px;
+
+  /* Shadows */
+  --fm-shadow-sm: 0 1px 3px rgba(62, 54, 50, 0.06);
+  --fm-shadow-md: 0 4px 16px rgba(62, 54, 50, 0.08);
+  --fm-shadow-lg: 0 8px 32px rgba(62, 54, 50, 0.10);
+  --fm-shadow-glow: 0 0 24px rgba(237, 202, 192, 0.3);
+
+  /* Transitions */
+  --fm-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --fm-duration: 0.3s;
+  --fm-duration-slow: 0.6s;
+}
+
+
+/* --- Base Reset & Typography --- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--fm-body);
+  color: var(--fm-text);
+  background-color: var(--fm-bg);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+/* Display / Headings — Juana Light */
+h1, h2, h3,
+.fm-display,
+.fm-heading {
+  font-family: var(--fm-display);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--fm-text);
+}
+
+h1, .fm-h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+h2, .fm-h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  letter-spacing: -0.01em;
+}
+
+h3, .fm-h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+/* Body — Century Gothic */
+p, .fm-body {
+  font-family: var(--fm-body);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--fm-text);
+}
+
+.fm-body-sm {
+  font-size: 0.8125rem;
+  color: var(--fm-sub);
+}
+
+/* Labels & Navigation */
+.fm-label,
+.fm-nav-item {
+  font-family: var(--fm-body);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fm-text);
+}
+
+.fm-eyebrow {
+  font-family: var(--fm-body);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--fm-rose);
+}
+
+.fm-price {
+  font-family: var(--fm-body);
+  font-weight: 600;
+  color: var(--fm-text);
+}
+
+
+/* --- Buttons --- */
+
+.fm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--fm-body);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--fm-duration) var(--fm-ease);
+  padding: 14px 32px;
+  border-radius: var(--fm-radius-pill);
+}
+
+/* Primary — Blush Pink */
+.fm-btn--primary {
+  background: var(--fm-blush);
+  color: var(--fm-text);
+}
+.fm-btn--primary:hover {
+  background: var(--fm-blush-deep);
+  color: white;
+  box-shadow: var(--fm-shadow-glow);
+}
+
+/* Secondary — Outline */
+.fm-btn--secondary {
+  background: transparent;
+  color: var(--fm-text);
+  border: 1.5px solid var(--fm-text);
+}
+.fm-btn--secondary:hover {
+  background: var(--fm-text);
+  color: white;
+}
+
+/* Dark — Warm Dark Brown */
+.fm-btn--dark {
+  background: var(--fm-dark);
+  color: white;
+}
+.fm-btn--dark:hover {
+  background: var(--fm-text);
+  box-shadow: var(--fm-shadow-md);
+}
+
+/* Gold — Luxurious Accent */
+.fm-btn--gold {
+  background: var(--fm-gold);
+  color: white;
+}
+.fm-btn--gold:hover {
+  background: #B8983F;
+  box-shadow: var(--fm-shadow-md);
+}
+
+/* Ghost — Minimal */
+.fm-btn--ghost {
+  background: transparent;
+  color: var(--fm-text);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--fm-text);
+  border-radius: 0;
+  letter-spacing: 0.12em;
+}
+.fm-btn--ghost:hover {
+  color: var(--fm-rose);
+  border-color: var(--fm-rose);
+}
+
+
+/* --- Cards --- */
+
+.fm-card {
+  background: var(--fm-card);
+  border-radius: var(--fm-radius-md);
+  border: 1px solid rgba(237, 202, 192, 0.15);
+  overflow: hidden;
+  transition: all var(--fm-duration) var(--fm-ease);
+}
+.fm-card:hover {
+  box-shadow: var(--fm-shadow-md);
+  transform: translateY(-2px);
+}
+
+.fm-card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.fm-card__body {
+  padding: var(--fm-space-md);
+}
+
+
+/* --- Sections & Layout --- */
+
+.fm-section {
+  padding: var(--fm-space-section) var(--fm-space-lg);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.fm-section--blush {
+  background: var(--fm-gradient-blush);
+}
+
+.fm-section--cream {
+  background: var(--fm-cream);
+}
+
+.fm-section--dark {
+  background: var(--fm-dark);
+  color: white;
+}
+.fm-section--dark h1,
+.fm-section--dark h2,
+.fm-section--dark h3,
+.fm-section--dark p {
+  color: white;
+}
+.fm-section--dark .fm-eyebrow {
+  color: var(--fm-blush);
+}
+
+/* Gold Divider */
+.fm-divider-gold {
+  height: 1px;
+  background: var(--fm-gradient-gold);
+  border: none;
+  margin: 0;
+}
+
+
+/* --- Header --- */
+
+.fm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background: var(--fm-bg);
+  border-bottom: 1px solid rgba(237, 202, 192, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.fm-header__logo {
+  font-family: var(--fm-body);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  color: var(--fm-text);
+  text-decoration: none;
+}
+
+.fm-header__nav {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.fm-header__nav a {
+  font-family: var(--fm-body);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fm-text);
+  text-decoration: none;
+  transition: color var(--fm-duration) var(--fm-ease);
+}
+.fm-header__nav a:hover {
+  color: var(--fm-rose);
+}
+
+
+/* --- Announcement Bar --- */
+
+.fm-announcement {
+  background: var(--fm-dark);
+  color: var(--fm-blush);
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 0.625rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.fm-announcement a {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+/* --- Footer --- */
+
+.fm-footer {
+  background: var(--fm-dark);
+  color: rgba(255, 255, 255, 0.7);
+  padding: var(--fm-space-xl) var(--fm-space-lg);
+}
+
+.fm-footer__logo {
+  font-family: var(--fm-body);
+  font-size: 1rem;
+  letter-spacing: 0.35em;
+  color: white;
+  margin-bottom: var(--fm-space-lg);
+}
+
+.fm-footer a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  transition: color var(--fm-duration) var(--fm-ease);
+}
+.fm-footer a:hover {
+  color: var(--fm-blush);
+}
+
+
+/* --- Clean Beauty Badge Strip --- */
+
+.fm-badge-strip {
+  background: var(--fm-dark);
+  padding: 16px 40px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.fm-badge-strip__item {
+  font-size: 0.5625rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--fm-blush);
+  white-space: nowrap;
+}
+
+
+/* --- Product Grid --- */
+
+.fm-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--fm-space-lg);
+}
+
+.fm-product-card {
+  text-align: center;
+}
+
+.fm-product-card__image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--fm-radius-md);
+  margin-bottom: var(--fm-space-md);
+  transition: transform var(--fm-duration-slow) var(--fm-ease);
+}
+.fm-product-card:hover .fm-product-card__image {
+  transform: scale(1.02);
+}
+
+.fm-product-card__title {
+  font-family: var(--fm-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--fm-space-xs);
+}
+
+.fm-product-card__subtitle {
+  font-size: 0.75rem;
+  color: var(--fm-sub);
+  margin-bottom: var(--fm-space-sm);
+}
+
+
+/* --- Utilities --- */
+
+.fm-text-center { text-align: center; }
+.fm-text-rose { color: var(--fm-rose); }
+.fm-text-gold { color: var(--fm-gold); }
+.fm-text-sub { color: var(--fm-sub); }
+.fm-bg-blush { background: var(--fm-blush-light); }
+.fm-bg-cream { background: var(--fm-cream); }
+.fm-italic { font-style: italic; }
+.fm-uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* Watery / Dreamy texture overlay */
+.fm-dreamy-overlay {
+  position: relative;
+}
+.fm-dreamy-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--fm-gradient-dreamy);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+
+/* --- Responsive --- */
+
+@media (max-width: 768px) {
+  :root {
+    --fm-space-section: 64px;
+  }
+
+  .fm-header {
+    padding: 12px 20px;
+  }
+
+  .fm-section {
+    padding: var(--fm-space-section) var(--fm-space-md);
+  }
+
+  .fm-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--fm-space-md);
+  }
+
+  .fm-badge-strip {
+    gap: 20px;
+    padding: 14px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fm-product-grid {
+    grid-template-columns: 1fr;
+  }
+}
